@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-07
+
+- "Which measurement would buy the most" was one operating point (50 W).
+  The same 400 draws re-run at 25 / 100 / 200 W at their own optima: the
+  share of draws below nominal is 55 / 67 / 72 / 70 % — not smaller at
+  200 W, as the "what this does not show" said (now corrected; at 200 W
+  the nominal 0.91 sits 0.04 below the top of the interval). The density
+  factor removes 24 / 33 / 31 % of the width at 50 / 100 / 200 W and
+  *widens* it by 14 % at 25 W (its Spearman ρ runs +0.18 → −0.20 across
+  the powers); spin exchange removes 0 + 2 % at 200 W; the four together
+  91–92 % everywhere; κ·f to ±10 % removes 32 % at 50 W and widens the
+  interval at 200 W. With the two κ drawn as a perfectly correlated pair
+  (50 W) the pair is the best single measurement (31 % of the width, 52 %
+  of the variance) and the other shares fall (24 → 16 %, 29 → 15 %).
+  Finding 3 qualified; new subsection "The same table at the other three
+  lasers, and with the two κ drawn together";
+  `results/uncertainty_power.json` (script private, with exp1);
+  `tests/test_uncertainty_power.py` (9 tests).
+
 ## 2026-10-19
 
 - LICENSE now holds the standard MIT text and LICENSE-CONTENT the standard CC BY 4.0 text, so GitHub recognises the licence (it showed "Other" before). The terms are unchanged; the note on what each licence covers moved to `NOTICE.md`.

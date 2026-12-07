@@ -35,7 +35,7 @@ Hyperpolarization is where my career in physics began. My research on NMR hyperp
 |---|---------|-------|
 | 1 | The right cell temperature is a property of the laser, not of xenon. The optimum moves from 115 °C at 25 W to 145 °C at 200 W, and past it the back of the cell is dark. | 1 |
 | 2 | Polarization and production are a frontier, not a setting. At 200 W the same cell delivers 95% polarized xenon at 5 mL/min or 46% at 116 mL/min. Dilute xenon at the same total pressure wins at every point of it. | 1 |
-| 3 | With the rate constants uncertain by their published ranges, the predicted polarization at the nominal optimum is 0.52 with a 90% interval of **0.34 to 0.67**. Ranked by correlation the largest single source is not a physical constant but the rubidium density in the cell relative to the vapour-pressure formula; ranked by what measuring it would buy, the Rb–Xe spin-destruction rate is its equal (40 % of the variance each; 29 % and 24 % of the width, from opposite ends), four constants carry 92 % of the width, and the other five nothing. | 1 |
+| 3 | With the rate constants uncertain by their published ranges, the predicted polarization at the nominal optimum is 0.52 with a 90% interval of **0.34 to 0.67**. Ranked by correlation the largest single source is not a physical constant but the rubidium density in the cell relative to the vapour-pressure formula; ranked by what measuring it would buy, the Rb–Xe spin-destruction rate is its equal (40 % of the variance each; 29 % and 24 % of the width, from opposite ends), four constants carry 92 % of the width, and the other five nothing. That is the 50 W reading: at 100 and 200 W the density factor leads outright (33 % and 31 % of the width), at 200 W spin exchange buys nothing, and at 25 W measuring the density *widens* the interval by 14 %. | 1 |
 | 4 | A build-up curve at one temperature cannot measure the in-cell relaxation rate at all, and no series of build-up curves can separate the spin-exchange coefficient from the rubidium density. The two enter only as a product, so a "measured" κ inherits the full uncertainty of n_Rb. | 2 |
 | 5 | A temperature series taken with a laser that runs out of photons at the top of the range returns κ **2.2× too high** and Γ **100× too low**, with a reduced χ² of 120 that says so, if anyone looks. | 2 |
 | 6 | Of the polarization leaving a polarizer, **23%** reaches the first excitation in a representative clinical chain. The lung itself costs the most (T1 ≈ 20 s from alveolar oxygen), transport time the next, and a leaking bag valve everything. Every upstream repair made at once delivers 64 %, not the 82 % the one-at-a-time ratios multiply to; the lung alone then caps the chain at 67 % for an 8 s breath-hold. | 3 |
@@ -166,9 +166,103 @@ the Rb–Xe half of the spread, which no build-up curve reaches.
 limit of a perfect measurement; a real one with its own interval sits
 between the "held" and "alone" columns. The ranges are the published ones
 and are treated as uniform and independent; a correlated pair (the two
-spin-exchange coefficients are measured against the same density) would
-move the shares. One operating point, 50 W; at 200 W the laser-starvation
-asymmetry would be smaller and the density factor's share different.
+spin-exchange coefficients are measured against the same density) moves
+the shares — by how much is in the next subsection. One operating point,
+50 W; the next subsection runs the table at the other three lasers. Until
+2026-12-07 this paragraph said that at 200 W the laser-starvation
+asymmetry would be smaller; it is not.
+
+### The same table at the other three lasers, and with the two κ drawn together
+
+The table above is one operating point. The same 400 constant sets were
+re-run at 25, 100 and 200 W, each at its own optimum temperature from the
+scan at the top of this section (`results/uncertainty_power.json`; the
+script sits with the Monte Carlo sweep and is not public; the 50 W block
+reproduces the table above to the digit, and the 200 W samples are
+recomputed by the test from the public `seop.py`). The last six columns are
+the width removed by holding that constant, or set, at its nominal value:
+
+| laser | T | nominal | 90 % interval | width | draws below nominal | density factor | Rb–Xe spin destruction | binary κ | van der Waals κ | the four together | κ·f to ±10 % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 25 W | 115 °C | 0.31 | 0.21–0.43 | 0.21 | 55 % | -14 % | 31 % | 14 % | 10 % | 92 % | 0 % |
+| 50 W | 120 °C | 0.52 | 0.34–0.67 | 0.33 | 67 % | 24 % | 29 % | 8 % | 11 % | 92 % | 32 % |
+| 100 W | 130 °C | 0.75 | 0.52–0.86 | 0.34 | 72 % | 33 % | 25 % | 8 % | 5 % | 91 % | 24 % |
+| 200 W | 145 °C | 0.91 | 0.61–0.95 | 0.34 | 70 % | 31 % | 13 % | 0 % | 2 % | 92 % | -12 % |
+
+Four readings.
+
+**The asymmetry does not go away with laser power; it changes cause.** The
+share of draws below nominal is 55 % at 25 W, 67 % at 50 W, 72 % at 100 W
+and 70 % at 200 W. At 50 W the reason given above holds: the high half of
+the density range is laser-starved. At 200 W the nominal 0.91 sits 0.04
+below the top of the interval and 0.30 above its bottom — the polarization
+is near its ceiling, so a lucky draw has nowhere to go and an unlucky one
+falls off it.
+
+**The density factor is the leading measurement from 100 W up, and a
+harmful one at 25 W.** Held at nominal it removes 24 % of the width at
+50 W, 33 % at 100 W and 31 % at 200 W, ahead of the Rb–Xe rate (29 / 25 /
+13 %) at the two higher powers. At 25 W holding it *widens* the interval by
+14 % (0.21–0.43 becomes 0.23–0.47) and raises the variance by 23 %. The
+factor enters twice — in the spin-exchange rate as the product κ·f, and in
+the laser absorption on its own — and the balance of the two moves with the
+laser: its Spearman correlation with the polarization is +0.18 at 25 W,
++0.54 at 50 W, +0.48 at 100 W and **−0.20 at 200 W**, where more rubidium
+is more starvation. At 25 W the two roles nearly cancel, and the draws of
+f partly offset the draws of κ inside the product; with f held, the κ draws
+act unopposed. Measuring the rubidium density in a 25 W cell would make the
+prediction of its polarization less sure, not more. The correlation ranking
+misleads in both directions here: at 200 W the factor's ρ is −0.20 and it is
+the best single measurement there is.
+
+**Spin exchange stops mattering at 200 W.** The two coefficients remove
+14 + 10 % of the width at 25 W, 8 + 11 % at 50 W, 8 + 5 % at 100 W and
+0 + 2 % at 200 W; the Rb–Xe rate falls from 31 % to 13 % over the same
+range. A 200 W polarizer is limited by its rubidium density and its light,
+and knowing either spin-exchange coefficient exactly buys nothing. The four
+together remove 91–92 % at every power; none of the other five constants
+moves the width by more than 3 % anywhere.
+
+**What a build-up series measures is worth a third of the width at 50 W
+and nothing at the ends.** The draws with κ·f within ±10 % of nominal (65
+of 400 at every power) leave 0.38–0.60 at 50 W (32 % removed), 0.56–0.81
+at 100 W (24 %), 0.21–0.42 at 25 W (0 %) and 0.57–0.95 at 200 W, which is
+*wider* than the full interval by 12 %: the subset keeps the density draws
+that matter there and discards nothing that does. Sixty-five draws put the
+ends of such an interval on a handful of values; the sign at 200 W is the
+reading, not the 12.
+
+**The two κ drawn together.** The binary and van der Waals coefficients are
+measured against the same rubidium density, so their published errors are
+not independent. The 50 W table was re-run with the van der Waals κ drawn at
+the same quantile of its range as the binary κ — a perfectly correlated
+pair; the other seven constants keep their draws (in the independent draw
+the two have a log correlation of +0.02):
+
+| held at nominal | independent draw | correlated draw |
+|---|---|---|
+| none (the full interval) | 0.34–0.67, width 0.33 | 0.31–0.67, width 0.35 |
+| density factor | 0.41–0.65, 24 % | 0.38–0.68, 16 % |
+| Rb–Xe spin destruction | 0.35–0.59, 29 % | 0.31–0.62, 15 % |
+| binary κ | 0.35–0.65, 8 % | 0.36–0.63, 22 % |
+| van der Waals κ | 0.35–0.64, 11 % | 0.35–0.64, 18 % |
+| both κ | not run | 0.37–0.61, 31 % |
+| the four together | 0.50–0.53, 92 % | 0.50–0.53, 93 % |
+| the product κ·f to ±10 % | 0.38–0.60, 32 % | 0.33–0.60, 24 % |
+
+Under correlation the pair, measured together, is the best single
+measurement (31 % of the width, 52 % of the variance, ahead of the density
+factor's 16 % and the Rb–Xe rate's 15 %), and measuring one of the two is
+worth 22 % instead of 8 % because it tells the other. The full interval is
+8 % wider, the shares of the two other constants fall (24 → 16 %, 29 →
+15 %), and the four together still remove 93 %. Which column applies depends on how
+the published pair was measured, and the answer sits between the two.
+
+*What this does not show.* Each power at its own optimum temperature only.
+No correlation and perfect correlation are the two ends of the κ question.
+The 65-draw product subsets are statements to a few hundredths. The
+spin-destruction rates' own correlations (several are measured in the same
+cells) are untouched.
 
 ---
 
@@ -526,13 +620,15 @@ The core of this repository is public, in `src/`:
 | `tests/test_all.py` | the fourteen checks below |
 | `tests/test_readme_numbers.py` | pins the tables on this page to `results/*.json` |
 | `tests/test_second_pass.py` | pins "Which measurement would buy the most" and "All at once" to `results/uncertainty_fixing.json` and `results/budget_extremes.json` |
+| `tests/test_uncertainty_power.py` | pins "The same table at the other three lasers" to `results/uncertainty_power.json`; re-draws the 200 W samples with `seop.py` and recomputes the correlations from the stored samples |
 
 `python3 tests/test_all.py` runs in under a minute; `exp5_pinn.py` needs
 PyTorch and a few minutes of CPU.
 
 **Not public:** the polarization–production frontier and Monte Carlo
-sweeps (exp1, including the constant-fixing re-run behind
-`results/uncertainty_fixing.json`) and the figure scripts. These carry operating-point choices
+sweeps (exp1, including the constant-fixing re-runs behind
+`results/uncertainty_fixing.json` and `results/uncertainty_power.json`)
+and the figure scripts. These carry operating-point choices
 that belong to ongoing work and are available under NDA. Every number they
 produce is in `results/`.
 
